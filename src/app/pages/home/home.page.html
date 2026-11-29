@@ -1,19 +1,19 @@
 <ion-header>
-  <ion-toolbar>
-    <ion-title>FoodNow</ion-title>
+  <ion-toolbar color="primary">
+    <ion-title color="light">FoodNow</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
-  <ion-searchbar animated="true" placeholder="Buscar restaurantes" [(ngModel)]="searchTerm" button="search" (ionChange)="search_restaurants()"></ion-searchbar>
+  <ion-searchbar color="secondary" animated="true" placeholder="Buscar restaurantes" [(ngModel)]="searchTerm" button="search" (ionChange)="search_restaurants()"></ion-searchbar>
   
   <p>Hay : {{ restaurants.length }} Restaurantes</p>
   <ion-list>
     <!-- Recorregut de la llista de restaurants amb la sintaxi @for -->
     @for (restaurant of restaurants; track restaurant.id) {     
       <!-- L'atribut 'button' afegeix l'efecte visual de clic en dispositius mòbils -->
-      <ion-item> 
-        <ion-label>
+      <ion-item color="tertiary"> 
+        <ion-label color="dark">
           <h2>{{ restaurant.name }}</h2>
           <p>Cuisine: {{ restaurant.cuisine }}</p>
           <p>Rating: {{ restaurant.rating }}</p> 
