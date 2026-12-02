@@ -4,37 +4,69 @@
   </ion-toolbar>
 </ion-header>
 
+<h1>Què et ve de gust hui?</h1>
+
 <ion-content class="ion-padding">
-  <ion-searchbar color="secondary" animated="true" placeholder="Buscar restaurantes" [(ngModel)]="searchTerm" button="search" (ionChange)="search_restaurants()"></ion-searchbar>
+  <ion-searchbar
+    color="secondary"
+    animated="true"
+    placeholder="Buscar restaurantes"
+    [(ngModel)]="searchTerm"
+    button="search"
+    (ionChange)="search_restaurants()"
+  ></ion-searchbar>
+
+<div class="chips-scroll">
+  @for (restaurant of OGrestaurants; track restaurant.id) {
+    <ion-chip class="chip-item" [outline]="true" (click)="chip(restaurant.cuisine)">
+      <ion-label>{{ restaurant.cuisine }}</ion-label>
+    </ion-chip>
+  }
+
   
+</div>
+
+  <ion-toggle>Només oberts</ion-toggle><br /><br />
+
+<h2>Restaurants a prop</h2>
   <p>Hay : {{ restaurants.length }} Restaurantes</p>
-  <ion-list>
-    <!-- Recorregut de la llista de restaurants amb la sintaxi @for -->
-    @for (restaurant of restaurants; track restaurant.id) {     
-      <!-- L'atribut 'button' afegeix l'efecte visual de clic en dispositius mòbils -->
-      <ion-item color="tertiary"> 
-        <ion-label color="dark">
-          <h2>{{ restaurant.name }}</h2>
-          <p>Cuisine: {{ restaurant.cuisine }}</p>
-          <p>Rating: {{ restaurant.rating }}</p> 
-          <p>Delivery Time: {{ restaurant.deliveryTime }}</p>
-          <p>Delivery Fee: {{ restaurant.deliveryFee }}</p>
-          <ion-img src="{{ restaurant.image }}" alt="Error la imagen no pudo ser cargada" class="imagen"></ion-img>
-        </ion-label>
-      </ion-item>
-       }
-     
-      @if (searchTerm === "" && OGrestaurants.length === 0) {
-        <div class="ion-text-center ion-padding">
+
+  <ion-grid class="ion-no-padding">
+    <ion-row>
+      @for (restaurant of restaurants; track restaurant.id) {
+        <ion-col size="12" size-sm="6" size-md="4" class="restaurant-col">
+          <ion-card color="dark" class="restaurant-card" [button]="true" margin="20px">
+            <img
+              [src]="restaurant.image"
+              alt="Error la imagen no pudo ser cargada"
+              class="restaurant-img"
+            />
+
+            <ion-card-header>
+              <ion-card-title class="restaurant-title">{{ restaurant.name }}</ion-card-title>
+              <ion-card-subtitle class="restaurant-subtitle">{{ restaurant.cuisine }}</ion-card-subtitle>
+            </ion-card-header>
+
+            <ion-card-content class="restaurant-content">
+              <ion-icon name="star" color="primary"></ion-icon>
+              {{restaurant.rating}}
+              <ion-icon name="time" color="primary"></ion-icon>
+              {{restaurant.deliveryTime}} min
+              <ion-icon name="bicycle" color="primary"></ion-icon>
+              {{restaurant.deliveryFee}} €
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      }
+    </ion-row>
+  </ion-grid>
+    @if (searchTerm === "" && OGrestaurants.length === 0) {
+      <div class="ion-text-center ion-padding">
         <p>No restaurants available.</p>
       </div>
-
-      }@else if(restaurants.length === 0) {
+    } @else if (restaurants.length === 0) {
       <div class="ion-text-center ion-padding">
         <p>No hi ha cap restaurant que coincidisca amb {{ searchTerm }}</p>
       </div>
-      }
-      
-    
-  </ion-list>
+    }
 </ion-content>

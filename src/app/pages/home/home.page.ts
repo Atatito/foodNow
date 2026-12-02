@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent, IonText, IonLabel, IonItem, IonList, IonImg, IonSearchbar } from '@ionic/angular';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonText, IonLabel, IonItem, IonList, IonImg, IonSearchbar, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonIcon, IonRow, IonGrid, IonCol, IonToggle, IonChip } from '@ionic/angular';
 import { MenuService } from '../../services/menu.service';
 import { Restaurant } from '../../models/restaurant.model';
 import { FormsModule } from '@angular/forms';
+import { addIcons } from 'ionicons';
+import { bicycle, star, time } from 'ionicons/icons';
 
 // KATA · Dimecres 25/11 (consulta la fitxa de la sessió)
 // 4. Afig una ion-searchbar amb [(ngModel)]="searchTerm" que filtre per nom o per cuina.
@@ -13,12 +15,14 @@ import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-home',
-  imports: [IonSearchbar, IonHeader, IonToolbar, IonTitle, IonContent, IonLabel,IonItem,IonList, IonImg,FormsModule],
+  imports: [IonSearchbar, IonHeader, IonToolbar, IonTitle, IonContent, IonLabel, IonItem, IonList, IonImg, FormsModule, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonIcon, IonRow, IonGrid, IonCol, IonToggle, IonChip],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })
 export class HomePage {
-    constructor(private menuService: MenuService) {}
+    constructor(private menuService: MenuService) {
+      addIcons({ star,time,bicycle });
+    }
 
     
   searchTerm: string = '';
@@ -33,6 +37,12 @@ export class HomePage {
       this.OGrestaurants = this.menuService.getRestaurants();
       }
 
+    chip(cuisine:string){
+      this.searchTerm=cuisine
+      this.search_restaurants()
+      
+    }
+
 
     search_restaurants() {
       this.restaurants = [];
@@ -42,6 +52,7 @@ export class HomePage {
           this.restaurants.push(restaurant);
         }
     }
+    this.load_restaurants()
   }
 
     

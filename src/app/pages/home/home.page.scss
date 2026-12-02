@@ -1,5 +1,81 @@
-.imagen {
-  width: 150px;
-  height: 150px;
-  object-fit: contain;
+.restaurants-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.restaurant-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  width: 100%;
+  min-height: 280px; // Altura base uniforme para todas las tarjetas
+  --border-radius: 16px;
+  border-radius: 16px;   // Respaldo estándar
+  overflow: hidden;      // Asegura que la imagen superior respete el redondeo
+}
+
+.restaurant-img {
+  width: 100%;
+  height: 250px; // Misma altura en todas las fotos
+  object-fit: cover; // Evita deformaciones y recorta sobrantes
+  display: block;
+}
+
+.restaurant-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis; // Corta títulos largos en 1 línea con "..."
+}
+
+.restaurant-subtitle {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.restaurant-content {
+  margin-top: auto; // Mantiene la estrella alineada en la parte inferior
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+ion-grid {
+  --ion-grid-padding: 0; // Evita márgenes extra en los bordes del grid
+}
+
+ion-row {
+  row-gap: 16px; // Separación vertical entre filas
+  column-gap: 16px; // Separación horizontal entre tarjetas
+  --ion-grid-column-padding: 8px;
+  justify-content: center;
+}
+
+.restaurant-col {
+  display: flex;
+  padding: 0; // Quitamos el padding por defecto para controlar el espacio con column-gap
+}
+
+.chips-scroll {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto; // Activa el scroll horizontal cuando superan el ancho
+  overflow-y: hidden;
+  white-space: nowrap; // Evita que los textos o chips salten a una segunda fila
+  -webkit-overflow-scrolling: touch; // Desplazamiento suave en móviles
+  padding-bottom: 4px; // Pequeño respiro por si se muestra la barra de scroll
+
+  // Opcional: ocultar la barra de scroll visual manteniendo el desplazamiento
+  scrollbar-width: none; // Firefox
+  &::-webkit-scrollbar {
+    display: none; // Chrome, Safari, Edge
+  }
+}
+
+.chip-item {
+  flex-shrink: 0; // Impide que Ionic aplaste o reduzca los chips para que quepan
+  margin: 0; // Evita márgenes extra que desalineen la fila
 }
