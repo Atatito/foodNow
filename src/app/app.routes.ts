@@ -9,6 +9,7 @@ export const routes: Routes = [
       { path: 'search', loadComponent: () => import('./pages/search/search.page').then((m) => m.SearchPage) },
       { path: 'cart', loadComponent: () => import('./pages/cart/cart.page').then((m) => m.CartPage) },
       { path: 'profile', loadComponent: () => import('./pages/profile/profile.page').then((m) => m.ProfilePage) },
+      { path: 'restaurant', loadComponent: () => import('./pages/restaurant/restaurant').then((m) => m.Restaurant) },
       { path: '', redirectTo: 'home', pathMatch: 'full' },
     ],
   },

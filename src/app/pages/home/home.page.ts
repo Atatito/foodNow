@@ -15,7 +15,7 @@ import { bicycle, star, time } from 'ionicons/icons';
 
 @Component({
   selector: 'app-home',
-  imports: [IonSearchbar, IonHeader, IonToolbar, IonTitle, IonContent, IonLabel, IonItem, IonList, IonImg, FormsModule, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonIcon, IonRow, IonGrid, IonCol, IonToggle, IonChip],
+  imports: [IonSearchbar, IonHeader, IonToolbar, IonTitle, IonContent, IonLabel, FormsModule, IonCard, IonCardHeader, IonCardTitle, IonCardSubtitle, IonCardContent, IonIcon, IonRow, IonGrid, IonCol, IonToggle, IonChip],
   templateUrl: './home.page.html',
   styleUrl: './home.page.scss',
 })
