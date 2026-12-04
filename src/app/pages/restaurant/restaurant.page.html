@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title color="light">FoodNow</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+    <img
+        [src]="restaurant.image"
+         alt="Error la imagen no pudo ser cargada"
+        class="restaurant-img"
+    />
+    <h1>{{ restaurant.name }}</h1>
+    <p>{{ restaurant.cuisine }} · <ion-icon name="star"></ion-icon> {{ restaurant.rating }} · <ion-icon name="time"></ion-icon> {{ restaurant.deliveryTime }} </p>
+
+
+    <h2>Entrantes</h2>
+
+    
+
+    <ion-list>
+        <!-- imagina que hay un for aqui -->
+        <ion-item>
+            <ion-grid>
+                <ion-row class="ion-align-items-center">
+
+                <!-- Columna izquierda: información del plato -->
+                <ion-col size="10">
+                    <ion-row>
+                    <ion-label>Nombre de platillo</ion-label>
+                    </ion-row>
+
+                    <ion-row>
+                    <ion-note>Descripción del platillo</ion-note>
+                    </ion-row>
+
+                    <ion-row class="ion-align-items-center">
+                    <ion-label>Precio</ion-label>
+                    <ion-icon name="leaf"></ion-icon>
+                    </ion-row>
+                </ion-col>
+
+                <!-- Columna derecha: botón -->
+                <ion-col size="2" class="ion-text-center">
+                    <ion-button color="primary" fill="solid">+</ion-button>
+                </ion-col>
+
+                </ion-row>
+            </ion-grid>
+        </ion-item>
+    </ion-list>
+
+
+</ion-content>>
+
